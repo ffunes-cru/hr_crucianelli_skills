@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="skill_type_f0907" model="hr.skill.type">
+        <field name="name">Polivalencia F09-07</field>
+        <field name="is_polyvalence" eval="True"/>
+    </record>
+    <record id="skill_level_f0907_na" model="hr.skill.level">
+        <field name="skill_type_id" ref="skill_type_f0907"/>
+        <field name="name">N/A · No aplica</field>
+        <field name="polyvalence_value">-1</field>
+        <field name="level_progress">0</field>
+    </record>
+    <record id="skill_level_f0907_0" model="hr.skill.level">
+        <field name="skill_type_id" ref="skill_type_f0907"/>
+        <field name="name">0 · En entrenamiento con supervisión</field>
+        <field name="polyvalence_value">0</field>
+        <field name="level_progress">10</field>
+    </record>
+    <record id="skill_level_f0907_1" model="hr.skill.level">
+        <field name="skill_type_id" ref="skill_type_f0907"/>
+        <field name="name">1 · Puede realizar con supervisión</field>
+        <field name="polyvalence_value">1</field>
+        <field name="level_progress">40</field>
+    </record>
+    <record id="skill_level_f0907_2" model="hr.skill.level">
+        <field name="skill_type_id" ref="skill_type_f0907"/>
+        <field name="name">2 · Autónomo</field>
+        <field name="polyvalence_value">2</field>
+        <field name="level_progress">75</field>
+    </record>
+    <record id="skill_level_f0907_3" model="hr.skill.level">
+        <field name="skill_type_id" ref="skill_type_f0907"/>
+        <field name="name">3 · Puede entrenar a otros</field>
+        <field name="polyvalence_value">3</field>
+        <field name="level_progress">100</field>
+    </record>
+</odoo>
