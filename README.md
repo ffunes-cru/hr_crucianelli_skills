@@ -20,7 +20,7 @@ Se construye por pasos. **Hecho: paso 1, perfil de puesto.**
 
 ## Perfil de puesto
 
-En *Empleados › Puestos*, la ficha de cada puesto suma:
+En *Empleados › Perfiles de puestos*, la ficha de cada puesto suma:
 
 - **Código** y **Área**, junto al sector. El puesto se busca también por código.
 - **Descripción**: la descripción estándar del puesto, que sin Reclutamiento quedaba oculta.

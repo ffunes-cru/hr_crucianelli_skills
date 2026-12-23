@@ -33,6 +33,16 @@ class TestJobProfile(TransactionCase):
         self.assertEqual(len(self.job.responsibility_ids), 1)
         self.assertEqual(self.job.task_ids.mapped("name"), ["Preparar la máquina", "Controlar la soldadura"])
 
+    def test_perfiles_de_puestos_desde_empleados(self):
+        """El catálogo conserva la acción, los permisos y la ficha de los puestos."""
+        menu = self.env.ref("hr_crucianelli.hr_job_menu")
+        action = self.env.ref("hr_crucianelli.hr_job_action")
+        self.assertEqual(menu.name, "Perfiles de puestos")
+        self.assertEqual(menu.parent_id, self.env.ref("hr.menu_hr_root"))
+        self.assertEqual(menu.action, action)
+        self.assertEqual(action.name, menu.name)
+        self.assertEqual(action.res_model, "hr.job")
+
     def test_tarea_nueva_desde_la_ficha(self):
         """La lista de tareas de la ficha crea líneas de tipo tarea, aunque el tipo no se vea."""
         with Form(self.job.with_user(self.rrhh)) as form:
