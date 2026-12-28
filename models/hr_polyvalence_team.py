@@ -24,6 +24,7 @@ class HrPolyvalenceTeam(models.Model):
     _parent_store = True
 
     name = fields.Char(string="Equipo", required=True, tracking=True)
+    display_name = fields.Char(recursive=True)
     active = fields.Boolean(string="Activo", default=True, tracking=True)
     department_id = fields.Many2one(
         "hr.department", string="Sector", required=True, index=True, tracking=True, ondelete="restrict",
@@ -44,7 +45,7 @@ class HrPolyvalenceTeam(models.Model):
         string="Categoría de funciones",
         help="Si se completa, la matriz del equipo muestra solo las funciones del sector con esta categoría.")
     member_ids = fields.One2many("hr.polyvalence.team.member", "team_id", string="Integrantes")
-    member_count = fields.Integer(string="Integrantes hoy", compute="_compute_member_count")
+    member_count = fields.Integer(string="Integrantes hoy", compute="_compute_member_count", recursive=True)
     note = fields.Text(string="Observaciones")
 
     @api.depends("name", "parent_id.display_name")
