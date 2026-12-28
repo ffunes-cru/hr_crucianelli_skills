@@ -11,4 +11,53 @@
         <field name="model_id" ref="model_hr_job_requirement"/>
         <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
     </record>
+
+    <!-- El rol abre el menú; qué equipos ve sale de ser su responsable. Se da solo al nombrarlo. -->
+    <record id="group_team_leader" model="res.groups">
+        <field name="name">Responsable de equipo</field>
+        <field name="sequence">5</field>
+        <field name="privilege_id" ref="hr_crucianelli.res_groups_privilege_gestion_personas"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">Ve los equipos de polivalencia de los que es responsable. Se asigna solo al nombrarlo.</field>
+    </record>
+    <record id="hr_crucianelli.group_sector_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_team_leader'))]"/>
+    </record>
+
+    <record id="hr_polyvalence_team_leader_rule" model="ir.rule">
+        <field name="name">Equipos de polivalencia: el responsable ve los suyos</field>
+        <field name="model_id" ref="model_hr_polyvalence_team"/>
+        <field name="groups" eval="[(4, ref('group_team_leader'))]"/>
+        <field name="domain_force">['|', ('leader_id.user_id', '=', user.id), ('parent_id.leader_id.user_id', '=', user.id)]</field>
+    </record>
+    <record id="hr_polyvalence_team_sector_rule" model="ir.rule">
+        <field name="name">Equipos de polivalencia: el responsable de sector ve los de sus sectores</field>
+        <field name="model_id" ref="model_hr_polyvalence_team"/>
+        <field name="groups" eval="[(4, ref('hr_crucianelli.group_sector_manager'))]"/>
+        <field name="domain_force">[('department_id', 'child_of', user.hr_sector_ids.ids)]</field>
+    </record>
+    <record id="hr_polyvalence_team_hr_rule" model="ir.rule">
+        <field name="name">Equipos de polivalencia: RR. HH. ve todos</field>
+        <field name="model_id" ref="model_hr_polyvalence_team"/>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="hr_polyvalence_team_member_leader_rule" model="ir.rule">
+        <field name="name">Integrantes de polivalencia: el responsable ve los suyos</field>
+        <field name="model_id" ref="model_hr_polyvalence_team_member"/>
+        <field name="groups" eval="[(4, ref('group_team_leader'))]"/>
+        <field name="domain_force">['|', ('team_id.leader_id.user_id', '=', user.id), ('team_id.parent_id.leader_id.user_id', '=', user.id)]</field>
+    </record>
+    <record id="hr_polyvalence_team_member_sector_rule" model="ir.rule">
+        <field name="name">Integrantes de polivalencia: el responsable de sector ve los de sus sectores</field>
+        <field name="model_id" ref="model_hr_polyvalence_team_member"/>
+        <field name="groups" eval="[(4, ref('hr_crucianelli.group_sector_manager'))]"/>
+        <field name="domain_force">[('team_id.department_id', 'child_of', user.hr_sector_ids.ids)]</field>
+    </record>
+    <record id="hr_polyvalence_team_member_hr_rule" model="ir.rule">
+        <field name="name">Integrantes de polivalencia: RR. HH. ve todos</field>
+        <field name="model_id" ref="model_hr_polyvalence_team_member"/>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
 </odoo>

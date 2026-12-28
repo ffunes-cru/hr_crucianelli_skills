@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_polyvalence_team_view_list" model="ir.ui.view">
+        <field name="name">hr.polyvalence.team.list</field>
+        <field name="model">hr.polyvalence.team</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not active">
+                <field name="department_id"/>
+                <field name="display_name" string="Equipo"/>
+                <field name="leader_name" string="Responsable"/>
+                <field name="member_count"/>
+                <field name="merged_into_id" optional="show"/>
+                <field name="skill_category" optional="hide"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_polyvalence_team_view_form" model="ir.ui.view">
+        <field name="name">hr.polyvalence.team.form</field>
+        <field name="model">hr.polyvalence.team</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+                    <widget name="web_ribbon" title="Inactivo" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Mantenimiento de línea"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="active" invisible="1"/>
+                            <field name="department_id" options="{'no_create': True}"/>
+                            <field name="leader_id" options="{'no_create': True}" groups="hr.group_hr_user"/>
+                            <field name="leader_name" string="Responsable" groups="!hr.group_hr_user"/>
+                            <field name="member_count"/>
+                        </group>
+                        <group>
+                            <field name="parent_id" options="{'no_create': True}"
+                                   domain="[('id', '!=', id), ('department_id', '=', department_id)]"/>
+                            <field name="skill_category"/>
+                            <field name="merged_into_id" options="{'no_create': True}" domain="[('id', '!=', id)]"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="members" string="Integrantes">
+                            <field name="member_ids">
+                                <list editable="bottom" decoration-muted="not is_current">
+                                    <field name="legajo" options="{'enable_formatting': False}"/>
+                                    <field name="employee_id" options="{'no_create': True}" groups="hr.group_hr_user"/>
+                                    <field name="employee_name" string="Persona" groups="!hr.group_hr_user"/>
+                                    <field name="job_id" options="{'no_create': True}" optional="show"/>
+                                    <field name="date_start"/>
+                                    <field name="date_end"/>
+                                    <field name="is_current"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="parts" string="Partes" invisible="not child_ids">
+                            <field name="child_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="leader_name" string="Responsable"/>
+                                    <field name="member_count"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="notes" string="Observaciones">
+                            <field name="note" placeholder="Por ejemplo, el proyecto por el que se fusionó"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_polyvalence_team_view_search" model="ir.ui.view">
+        <field name="name">hr.polyvalence.team.search</field>
+        <field name="model">hr.polyvalence.team</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="department_id" operator="child_of"/>
+                <field name="leader_id" groups="hr.group_hr_user"/>
+                <field name="member_ids" string="Integrante" filter_domain="[('member_ids.employee_id', 'ilike', self)]"
+                       groups="hr.group_hr_user"/>
+                <filter name="merged" string="Integrados en otro" domain="[('merged_into_id', '!=', False)]"/>
+                <filter name="archived" string="Inactivos" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_department" string="Sector" context="{'group_by': 'department_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hr_polyvalence_team_action" model="ir.actions.act_window">
+        <field name="name">Equipos</field>
+        <field name="res_model">hr.polyvalence.team</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crear un equipo</p>
+            <p>Un equipo junta personas de cualquier empresa, y externos, sin sacarlas de su sector. Una persona puede
+                integrar varios.</p>
+        </field>
+    </record>
+
+    <menuitem id="polyvalence_team_menu" action="hr_polyvalence_team_action" parent="polyvalence_menu" sequence="15"/>
+</odoo>

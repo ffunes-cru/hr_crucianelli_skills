@@ -3,3 +3,7 @@ access_hr_job_duty_user,hr.job.duty usuario,model_hr_job_duty,base.group_user,1,
 access_hr_job_duty_hr,hr.job.duty rrhh,model_hr_job_duty,hr.group_hr_user,1,1,1,1
 access_hr_job_requirement_user,hr.job.requirement usuario,model_hr_job_requirement,base.group_user,1,0,0,0
 access_hr_job_requirement_hr,hr.job.requirement rrhh,model_hr_job_requirement,hr.group_hr_user,1,1,1,1
+access_hr_polyvalence_team_leader,hr.polyvalence.team responsable,model_hr_polyvalence_team,group_team_leader,1,0,0,0
+access_hr_polyvalence_team_hr,hr.polyvalence.team rrhh,model_hr_polyvalence_team,hr.group_hr_user,1,1,1,1
+access_hr_polyvalence_team_member_leader,hr.polyvalence.team.member responsable,model_hr_polyvalence_team_member,group_team_leader,1,0,0,0
+access_hr_polyvalence_team_member_hr,hr.polyvalence.team.member rrhh,model_hr_polyvalence_team_member,hr.group_hr_user,1,1,1,1

@@ -113,8 +113,9 @@
     </record>
 
     <menuitem id="polyvalence_menu" name="Polivalencia" parent="hr.menu_hr_root" sequence="6"
+              groups="hr.group_hr_user,group_team_leader"/>
+    <menuitem id="polyvalence_skill_menu" action="hr_skill_polyvalence_action" parent="polyvalence_menu" sequence="10"
               groups="hr.group_hr_user"/>
-    <menuitem id="polyvalence_skill_menu" action="hr_skill_polyvalence_action" parent="polyvalence_menu" sequence="10"/>
     <menuitem id="polyvalence_rating_menu" action="hr_employee_skill_polyvalence_action" parent="polyvalence_menu"
-              sequence="20"/>
+              sequence="20" groups="hr.group_hr_user"/>
 </odoo>
