@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="hr_crucianelli_skills.MatrizPolivalencia">
+        <div class="o_action">
+        <Layout display="display" className="'o_matriz'">
+            <div class="o_matriz_filtros p-3 border-bottom">
+                <label class="o_matriz_filtro" t-if="state.options.sectors.length">
+                    <span class="text-muted">Sector</span>
+                    <select name="department" class="form-select" t-on-change="(ev) => this.onChange('department', ev)">
+                        <option value="">Elegir…</option>
+                        <option t-foreach="state.options.sectors" t-as="o" t-key="o.id" t-att-value="o.id"
+                                t-att-selected="o.id === state.department" t-esc="o.name"/>
+                    </select>
+                </label>
+                <label class="o_matriz_filtro" t-if="teams.length">
+                    <span class="text-muted">Equipo</span>
+                    <select name="team" class="form-select" t-on-change="(ev) => this.onChange('team', ev)">
+                        <option value="" t-esc="state.options.sectors.length ? 'Todo el sector' : 'Elegir…'"/>
+                        <option t-foreach="teams" t-as="o" t-key="o.id" t-att-value="o.id"
+                                t-att-selected="o.id === state.team" t-esc="o.name"/>
+                    </select>
+                </label>
+                <label class="o_matriz_filtro" t-if="jobs.length">
+                    <span class="text-muted">Puesto</span>
+                    <select name="job" class="form-select" t-on-change="(ev) => this.onChange('job', ev)">
+                        <option value="">Todos</option>
+                        <option t-foreach="jobs" t-as="o" t-key="o.id" t-att-value="o.id"
+                                t-att-selected="o.id === state.job" t-esc="o.name"/>
+                    </select>
+                </label>
+                <button t-if="state.matrix and state.matrix.job" class="btn btn-secondary" t-on-click="openJob">
+                    Ver la ficha del puesto
+                </button>
+            </div>
+
+            <div t-if="!state.matrix" class="p-4 text-muted">
+                <t t-if="state.options.sectors.length or state.options.teams.length">
+                    Elegí un sector o un equipo para ver su matriz.
+                </t>
+                <t t-else="">No sos responsable de ningún sector ni equipo.</t>
+            </div>
+            <t t-else="">
+                <div class="o_matriz_resumen px-3 py-2" t-if="state.matrix.functions.length and state.matrix.people.length">
+                    <span>Funciones cubiertas: <b><t t-esc="state.matrix.summary.coverage"/>%</b></span>
+                    <span>Sin nadie autónomo: <b t-esc="state.matrix.summary.uncovered"/></span>
+                    <span>Con una sola persona: <b t-esc="state.matrix.summary.critical"/></span>
+                    <span>Sin quien la enseñe: <b t-esc="state.matrix.summary.without_instructor"/></span>
+                </div>
+                <div t-if="!state.matrix.functions.length" class="p-4 text-muted">
+                    No hay funciones cargadas para esta selección. Se cargan en Polivalencia › Funciones.
+                </div>
+                <div t-elif="!state.matrix.people.length" class="p-4 text-muted">
+                    No hay personas en esta selección.
+                </div>
+                <div t-else="" class="o_matriz_scroll">
+                    <table class="o_matriz_tabla">
+                        <thead>
+                            <tr>
+                                <th class="o_matriz_persona bg-view">Persona</th>
+                                <th t-foreach="state.matrix.functions" t-as="fn" t-key="fn.id"
+                                    class="o_matriz_funcion bg-view" t-att-title="fn.description or fn.name">
+                                    <small class="text-muted" t-esc="fn.category"/>
+                                    <div t-esc="fn.name"/>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="state.matrix.people" t-as="person" t-key="person.id">
+                                <th class="o_matriz_persona bg-view">
+                                    <div><t t-esc="person.name"/>
+                                        <span t-if="person.external" class="badge text-bg-info ms-1">Externo</span></div>
+                                    <small class="text-muted">
+                                        <t t-if="person.legajo">Legajo <t t-esc="person.legajo"/> · </t>
+                                        <t t-if="person.job"><t t-esc="person.job"/> · </t>
+                                        <t t-esc="person.polyvalence"/>%
+                                    </small>
+                                </th>
+                                <td t-foreach="state.matrix.functions" t-as="fn" t-key="fn.id">
+                                    <button type="button" t-att-class="cellClass(cell(person, fn))"
+                                            t-att-disabled="!person.can_rate" t-att-title="cellTitle(person, fn)"
+                                            t-on-click="() => this.rate(person, fn)" t-esc="label(cell(person, fn))"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th class="o_matriz_persona bg-view">Autónomos / necesarios</th>
+                                <td t-foreach="state.matrix.functions" t-as="fn" t-key="fn.id" class="bg-view"
+                                    t-att-class="{'text-danger': fn.status === 'none', 'text-warning-emphasis': fn.status === 'low', 'text-success': fn.status === 'ok'}">
+                                    <b><t t-esc="fn.autonomous"/> / <t t-esc="fn.required"/></b>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </t>
+        </Layout>
+        </div>
+    </t>
+
+    <t t-name="hr_crucianelli_skills.CalificarDialog">
+        <Dialog title="'Calificar'" size="'md'">
+            <div class="mb-3">
+                <b t-esc="props.person.name"/>
+                <div t-esc="props.fn.name"/>
+                <small t-if="props.fn.description" class="text-muted" t-esc="props.fn.description"/>
+            </div>
+            <div class="mb-3">
+                <label t-foreach="props.levels" t-as="level" t-key="level.value" class="o_matriz_opcion">
+                    <input type="radio" name="nivel" class="form-check-input" t-att-value="level.value"
+                           t-att-checked="state.value === level.value"
+                           t-on-change="() => this.state.value = level.value"/>
+                    <span t-esc="level.name"/>
+                </label>
+            </div>
+            <textarea class="form-control" rows="2" placeholder="Observación (opcional)" t-model="state.note"/>
+            <small t-if="props.cell" class="text-muted d-block mt-2">
+                Vigente desde <t t-esc="props.cell.date"/>, evaluó <t t-esc="props.cell.evaluator"/>.
+                <t t-esc="props.cell.note"/>
+            </small>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-att-disabled="state.value === null or state.saving"
+                        t-on-click="save">Guardar</button>
+                <button class="btn btn-secondary" t-on-click="props.close">Cancelar</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

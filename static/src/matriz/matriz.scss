@@ -1,0 +1,109 @@
+// Matriz F09-07. Los colores salen de las variables del tema, para que también anden en modo oscuro.
+.o_content.o_matriz {
+    display: flex;
+    flex-direction: column;
+    // Se desplaza la grilla, no la pantalla: si no, el encabezado y el pie no quedan a la vista
+    overflow: hidden;
+}
+
+.o_matriz_filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.o_matriz_filtro {
+    min-width: 14rem;
+}
+
+.o_matriz_resumen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.o_matriz_scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+.o_matriz_tabla {
+    border-collapse: separate;
+    border-spacing: 0;
+
+    th,
+    td {
+        padding: 0.25rem 0.5rem;
+        border-bottom: 1px solid $border-color;
+        text-align: center;
+    }
+
+    // Encabezado, primera columna y totales quedan a la vista al desplazarse
+    thead th {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        vertical-align: bottom;
+    }
+
+    tfoot th,
+    tfoot td {
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+    }
+
+    .o_matriz_persona {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        min-width: 15rem;
+        text-align: left;
+    }
+
+    thead .o_matriz_persona,
+    tfoot .o_matriz_persona {
+        z-index: 3;
+    }
+
+    .o_matriz_funcion {
+        min-width: 8rem;
+        max-width: 12rem;
+        font-weight: normal;
+    }
+}
+
+.o_matriz_nivel {
+    width: 3rem;
+    height: 2rem;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+    background: transparent;
+    color: inherit;
+    font-weight: bold;
+
+    &:disabled {
+        cursor: default;
+    }
+}
+
+@each $nivel, $color in (0: $danger, 1: $warning, 2: $success, 3: $info) {
+    .o_matriz_nivel_#{$nivel} {
+        border-color: $color;
+        background: rgba($color, 0.25);
+    }
+}
+
+.o_matriz_nivel_na {
+    opacity: 0.6;
+    font-weight: normal;
+}
+
+.o_matriz_opcion {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+    cursor: pointer;
+}
