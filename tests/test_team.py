@@ -56,6 +56,12 @@ class TestTeam(TeamCommon):
         self.assertFalse(member.is_current)
         self.assertEqual(self.equipo._current_members().employee_id, self.de_otra | self.externa)
 
+    def test_quien_egreso_no_cuenta(self):
+        self.persona.action_archive()
+        self.assertEqual(self.equipo._current_members().employee_id, self.de_otra | self.externa)
+        self.assertEqual(self.equipo.member_count, 2)
+        self.assertEqual(len(self.equipo.member_ids), 3, "La participación queda en el historial")
+
     def test_no_se_superpone_en_el_mismo_equipo(self):
         with self.assertRaises(ValidationError):
             self.equipo.member_ids = [(0, 0, {"employee_id": self.persona.id})]
