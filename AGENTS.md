@@ -3,7 +3,7 @@
 Guía para quien proponga cambios, una persona o una IA. Leela entera antes de armar un pull request (PR).
 
 Este repo es parte del reemplazo de la app de Gestión de Personas por Odoo 19 Community, y corresponde a la fase 5 (desarrollo y polivalencia).
-Trae el perfil de puesto (paso 1 de 9 de la fase 5); los pasos siguientes suman la escala F09-07, las calificaciones con historial, la matriz y sus indicadores. El detalle está en el [README](README.md).
+Trae el perfil de puesto, la escala F09-07, el catálogo de funciones y las calificaciones con historial (pasos 1 a 3 de 9 de la fase 5); los siguientes suman la matriz, los equipos y los indicadores. El detalle está en el [README](README.md).
 
 ## Fases del proyecto
 
@@ -16,7 +16,7 @@ anterior con datos reales.
 | 2. Novedades y vacaciones | Novedades, vacaciones LCT, control de fichadas | Hecha, en prueba |
 | 3. Egresos e indicadores | Bajas, rotación, ausentismo | Hecha, en prueba |
 | 4. Capacitaciones | Cursos, programa F09-20, eficacia | Paso 1 de 9 hecho; pausada |
-| 5. Desarrollo y polivalencia | Perfiles de puesto, evaluaciones, matriz F09-07 | En curso: paso 1 de 9 |
+| 5. Desarrollo y polivalencia | Perfiles de puesto, evaluaciones, matriz F09-07 | En curso: pasos 1 a 3 de 9 hechos |
 | 6. Organigramas y cierre | Organigramas con versiones, la app queda de respaldo | Sin empezar |
 
 La nómina va aparte, en los repos `payroll_arg`, con sus propias reglas.

@@ -4,13 +4,13 @@ Fase 5 del reemplazo de la app de Gestión de Personas: perfiles de puesto, poli
 adelante, evaluaciones de desempeño. Se apoya en las habilidades estándar de Odoo
 ([`hr_skills`](https://github.com/odoo/odoo/tree/19.0/addons/hr_skills)) y en `hr_crucianelli`.
 
-Se construye por pasos. **Hecho: paso 1, perfil de puesto.**
+Se construye por pasos. **Hechos: pasos 1 a 3** (perfil de puesto, escala y funciones, calificaciones).
 
 | Paso | Qué trae | Estado |
 |---|---|---|
 | 1 | Perfil de puesto: misión, características, ergonomía, responsabilidades, tareas y requisitos | Hecho |
-| 2 | Escala F09-07 y catálogo de funciones por sector, con nivel objetivo y cobertura mínima | Pendiente |
-| 3 | Calificaciones con historial (quién evaluó, observación, origen) y su migración | Pendiente |
+| 2 | Escala F09-07 y catálogo de funciones por sector, con nivel objetivo y cobertura mínima | Hecho |
+| 3 | Calificaciones con historial (quién evaluó, observación, origen) y su migración | Hecho |
 | 4 | Matriz F09-07 editable por sector, equipo y puesto | Espera: quién califica |
 | 5 | Equipos | Espera: qué son los equipos ([hr_crucianelli#18](https://github.com/ffunes-cru/hr_crucianelli/issues/18)) |
 | 6 | Indicadores: cobertura, riesgo crítico, sin instructor, % de polivalencia, recertificación | Pendiente |
@@ -35,7 +35,32 @@ Quedan para otros pasos: las competencias requeridas (paso 7, en las habilidades
 quién reporta cada puesto (organigramas, fase 6).
 
 La migración desde la app la hace el importador de `hr_crucianelli` (`scripts/migracion/`): con este módulo
-instalado, carga el perfil de los 184 puestos sin pisar lo que ya se haya cargado en Odoo.
+instalado, carga el perfil de los 184 puestos sin pisar lo que ya se haya cargado en Odoo, las 351 funciones y las
+calificaciones con su historial.
+
+## Escala F09-07 y funciones
+
+El tipo de habilidad **Polivalencia F09-07** trae los cinco niveles de la app: N/A (no aplica), 0 (en entrenamiento
+con supervisión), 1 (puede realizar con supervisión), 2 (autónomo) y 3 (puede entrenar a otros). "Sin evaluar" no es
+un nivel: es no tener calificación. Cada nivel guarda su valor (-1 a 3), así la cobertura se cuenta por valor y no
+por nombre.
+
+En *Empleados › Polivalencia › Funciones* cada sector tiene su catálogo. Una función tiene sector (obligatorio),
+categoría, puesto (vacío: es de todo el sector), **nivel objetivo** (por defecto 2) y **cobertura mínima**: cuántas
+personas tienen que poder hacerla de forma autónoma. Una función que ya no se usa se archiva.
+
+## Calificaciones
+
+*Empleados › Polivalencia › Calificaciones* muestra cada calificación con su sector, función, nivel, desde, hasta,
+quién evaluó, origen y observaciones. Abre con las **vigentes**; el filtro **Historial** muestra las cerradas. Se
+agrupa por sector, función, persona o nivel, y tiene vista de tabla dinámica.
+
+El historial es el de `hr_skills`: cuando cambia el nivel, la calificación anterior se cierra (fecha de fin: ayer) y
+se abre otra. Si se corrige el mismo día, se reemplaza.
+
+Las calificaciones F09-07 solo las carga RR. HH. (*Empleados: Oficial*). `hr_skills` deja que cada persona edite
+sus propias habilidades; las F09-07 no, para que nadie se califique a sí mismo. Las demás habilidades (idiomas,
+por ejemplo) siguen como en el estándar. Quién más puede calificar (responsables de sector) se define en el paso 4.
 
 ## Instalación
 
