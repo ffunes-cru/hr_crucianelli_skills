@@ -4,14 +4,14 @@ Fase 5 del reemplazo de la app de Gestión de Personas: perfiles de puesto, poli
 adelante, evaluaciones de desempeño. Se apoya en las habilidades estándar de Odoo
 ([`hr_skills`](https://github.com/odoo/odoo/tree/19.0/addons/hr_skills)) y en `hr_crucianelli`.
 
-Se construye por pasos. **Hechos: pasos 1 a 3 y 5** (perfil de puesto, escala y funciones, calificaciones, equipos).
+Se construye por pasos. **Hechos: pasos 1 a 5** (perfil de puesto, escala y funciones, calificaciones, matriz, equipos).
 
 | Paso | Qué trae | Estado |
 |---|---|---|
 | 1 | Perfil de puesto: misión, características, ergonomía, responsabilidades, tareas y requisitos | Hecho |
 | 2 | Escala F09-07 y catálogo de funciones por sector, con nivel objetivo y cobertura mínima | Hecho |
 | 3 | Calificaciones con historial (quién evaluó, observación, origen) y su migración | Hecho |
-| 4 | Matriz F09-07 editable por sector, equipo y puesto | Pendiente |
+| 4 | Matriz F09-07 editable por sector, equipo y puesto, con su cobertura | Hecho |
 | 5 | Equipos | Hecho |
 | 6 | Indicadores: cobertura, riesgo crítico, sin instructor, % de polivalencia, recertificación | Pendiente |
 | 7 | Competencias requeridas del puesto y brechas | Pendiente |
@@ -58,9 +58,28 @@ agrupa por sector, función, persona o nivel, y tiene vista de tabla dinámica.
 El historial es el de `hr_skills`: cuando cambia el nivel, la calificación anterior se cierra (fecha de fin: ayer) y
 se abre otra. Si se corrige el mismo día, se reemplaza.
 
-Las calificaciones F09-07 solo las carga RR. HH. (*Empleados: Oficial*). `hr_skills` deja que cada persona edite
+En esta pantalla las F09-07 solo las carga RR. HH. (*Empleados: Oficial*); los responsables califican desde la matriz. `hr_skills` deja que cada persona edite
 sus propias habilidades; las F09-07 no, para que nadie se califique a sí mismo. Las demás habilidades (idiomas,
-por ejemplo) siguen como en el estándar. Quién más puede calificar (responsables de sector) se define en el paso 4.
+por ejemplo) siguen como en el estándar.
+
+## Matriz F09-07
+
+*Empleados › Polivalencia › Matriz F09-07*: personas por funciones, con el nivel vigente. Se elige un sector o un
+equipo y, si hace falta, un puesto. Al hacer clic en una celda se elige el nivel; el anterior queda en el historial.
+
+- **Participantes:** de un equipo, sus integrantes vigentes de cualquier empresa. De un sector, su gente (principal,
+  adicional o por puesto secundario). Con un puesto, quienes lo tienen como principal o secundario.
+- **No aplica:** la función queda fuera de lo que esa persona necesita dominar, y no le baja el porcentaje.
+- **Cobertura:** al pie, cuántos la hacen solos (nivel 2 o más) sobre los necesarios. Sin cobertura mínima cargada
+  se piden 2, como en la app.
+
+| Rol | A quién califica |
+|---|---|
+| RR. HH. (*Empleados: Oficial*) | A cualquiera |
+| Responsable de sector | A la gente de sus sectores, en las funciones de esos sectores |
+| Responsable de equipo | A los integrantes vigentes de su equipo, en las funciones del sector del equipo |
+
+Nadie se califica a sí mismo, salvo RR. HH. El control está en el servidor (`hr.polyvalence.matrix.rate`).
 
 ## Equipos
 

@@ -22,7 +22,10 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
-                    <div class="oe_button_box" name="button_box"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_matrix" type="object" class="oe_stat_button" icon="fa-th"
+                                string="Matriz" invisible="not id"/>
+                    </div>
                     <widget name="web_ribbon" title="Inactivo" bg_color="text-bg-danger" invisible="active"/>
                     <div class="oe_title">
                         <label for="name"/>
@@ -107,4 +110,10 @@
     </record>
 
     <menuitem id="polyvalence_team_menu" action="hr_polyvalence_team_action" parent="polyvalence_menu" sequence="15"/>
+
+    <record id="polyvalence_matrix_action" model="ir.actions.client">
+        <field name="name">Matriz F09-07</field>
+        <field name="tag">hr_crucianelli_skills.matriz</field>
+    </record>
+    <menuitem id="polyvalence_matrix_menu" action="polyvalence_matrix_action" parent="polyvalence_menu" sequence="5"/>
 </odoo>

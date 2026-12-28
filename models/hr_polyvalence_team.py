@@ -84,6 +84,12 @@ class HrPolyvalenceTeam(models.Model):
         return Member.search(
             Domain("team_id", "child_of", self.ids) & Member._current_domain(date))
 
+    def action_open_matrix(self):
+        """Abre la matriz F09-07 del equipo."""
+        self.ensure_one()
+        action = self.env["ir.actions.client"]._for_xml_id("hr_crucianelli_skills.polyvalence_matrix_action")
+        return {**action, "context": {"team_id": self.id}}
+
     @api.model_create_multi
     def create(self, vals_list):
         teams = super().create(vals_list)

@@ -1,6 +1,6 @@
 {
     "name": "Gestión de Personas Crucianelli: Desarrollo y polivalencia",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.3.0",
     "category": "Human Resources",
     "summary": "Perfil de puesto (misión, responsabilidades, tareas, requisitos) y, en los pasos siguientes, la "
     "polivalencia F09-07",
@@ -18,6 +18,10 @@
         "views/polyvalence_views.xml",
         "views/hr_polyvalence_team_views.xml",
     ],
+    "assets": {
+        "web.assets_backend": ["hr_crucianelli_skills/static/src/**/*"],
+        "web.assets_tests": ["hr_crucianelli_skills/static/tests/tours/**/*"],
+    },
     "application": False,
     "installable": True,
 }
