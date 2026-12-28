@@ -54,7 +54,8 @@ class HrPolyvalenceTeam(models.Model):
             parent = team.parent_id.sudo().display_name
             team.display_name = f"{parent} / {team.name}" if parent else team.name
 
-    @api.depends("member_ids.date_start", "member_ids.date_end", "member_ids.employee_id", "child_ids.member_count")
+    @api.depends("member_ids.date_start", "member_ids.date_end", "member_ids.employee_id.active",
+                 "child_ids.member_count")
     @api.depends_context("date")
     def _compute_member_count(self):
         """Personas distintas vigentes hoy, contando las partes."""
@@ -70,7 +71,7 @@ class HrPolyvalenceTeam(models.Model):
             raise ValidationError("Un equipo no puede estar integrado en sí mismo.")
 
     def _current_members(self, date=None):
-        """Integrantes vigentes del equipo y de sus partes.
+        """Integrantes vigentes del equipo y de sus partes. Quien egresó no cuenta, aunque siga anotado.
 
         Con `sudo()`: el responsable ve a toda su gente aunque sea de otra empresa. El acceso se controla sobre el
         equipo, que es lo que hay que verificar antes de llamar.
@@ -82,7 +83,8 @@ class HrPolyvalenceTeam(models.Model):
         if not self.ids:
             return Member
         return Member.search(
-            Domain("team_id", "child_of", self.ids) & Member._current_domain(date))
+            Domain("team_id", "child_of", self.ids) & Member._current_domain(date)
+            & Domain("employee_id.active", "=", True))
 
     @api.model_create_multi
     def create(self, vals_list):
