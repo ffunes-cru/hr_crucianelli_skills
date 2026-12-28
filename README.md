@@ -4,15 +4,15 @@ Fase 5 del reemplazo de la app de Gestión de Personas: perfiles de puesto, poli
 adelante, evaluaciones de desempeño. Se apoya en las habilidades estándar de Odoo
 ([`hr_skills`](https://github.com/odoo/odoo/tree/19.0/addons/hr_skills)) y en `hr_crucianelli`.
 
-Se construye por pasos. **Hechos: pasos 1 a 3** (perfil de puesto, escala y funciones, calificaciones).
+Se construye por pasos. **Hechos: pasos 1 a 3 y 5** (perfil de puesto, escala y funciones, calificaciones, equipos).
 
 | Paso | Qué trae | Estado |
 |---|---|---|
 | 1 | Perfil de puesto: misión, características, ergonomía, responsabilidades, tareas y requisitos | Hecho |
 | 2 | Escala F09-07 y catálogo de funciones por sector, con nivel objetivo y cobertura mínima | Hecho |
 | 3 | Calificaciones con historial (quién evaluó, observación, origen) y su migración | Hecho |
-| 4 | Matriz F09-07 editable por sector, equipo y puesto | Espera: quién califica |
-| 5 | Equipos | Espera: qué son los equipos ([hr_crucianelli#18](https://github.com/ffunes-cru/hr_crucianelli/issues/18)) |
+| 4 | Matriz F09-07 editable por sector, equipo y puesto | Pendiente |
+| 5 | Equipos | Hecho |
 | 6 | Indicadores: cobertura, riesgo crítico, sin instructor, % de polivalencia, recertificación | Pendiente |
 | 7 | Competencias requeridas del puesto y brechas | Pendiente |
 | 8 | Evaluaciones de desempeño (módulo aparte, datos sensibles) | Espera |
@@ -61,6 +61,27 @@ se abre otra. Si se corrige el mismo día, se reemplaza.
 Las calificaciones F09-07 solo las carga RR. HH. (*Empleados: Oficial*). `hr_skills` deja que cada persona edite
 sus propias habilidades; las F09-07 no, para que nadie se califique a sí mismo. Las demás habilidades (idiomas,
 por ejemplo) siguen como en el estándar. Quién más puede calificar (responsables de sector) se define en el paso 4.
+
+## Equipos
+
+*Empleados › Polivalencia › Equipos*. Los definió RR. HH. en
+[hr_crucianelli#18](https://github.com/ffunes-cru/hr_crucianelli/issues/18):
+
+- Un equipo es una agrupación aparte: la persona **sigue en su sector** y puede integrar **varios equipos**, cada
+  participación con sus fechas.
+- Junta gente de **varias empresas** y **externos** (fichas de contratista). El equipo no tiene empresa.
+- **Integrado en:** el equipo con el que se fusionó. Sigue existiendo, con sus integrantes.
+- **Parte de:** divide un equipo. Logística tiene Recepción, Almacén, Abastecimiento, Transporte y Gestión, cada
+  una con su gente y su **categoría de funciones**.
+
+| Rol | Qué ve |
+|---|---|
+| Empleados: Oficial | Todos los equipos, y los edita |
+| Gestión de Personas: Responsable de sector | Los equipos de sus sectores autorizados |
+| Gestión de Personas: Responsable de equipo | Los equipos de los que es responsable, y sus partes |
+
+El rol *Responsable de equipo* se da solo cuando RR. HH. nombra al responsable, si su ficha tiene usuario. De los
+integrantes ve nombre, legajo y puesto, también los de otra empresa; no la ficha.
 
 ## Instalación
 
